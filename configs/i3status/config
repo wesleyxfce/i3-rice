@@ -1,0 +1,43 @@
+general {
+    colors = true
+    interval = 5
+    color_good = "#F07178"
+    color_degraded = "#FFCB6B"
+    color_bad = "#FF5370"
+}
+
+order += "wireless _first_"
+order += "cpu_usage"
+order += "memory"
+order += "disk /"
+order += "tztime local"
+order += "volume master"
+
+wireless _first_ {
+    format_up = " %essid"
+    format_down = " desconectado"
+}
+
+cpu_usage {
+    format = " %usage"
+}
+
+memory {
+    format = " %used"
+}
+
+disk "/" {
+    format = " %avail"
+}
+
+volume master {
+    format = "♪ %volume"
+    format_muted = "♪ mudo"
+    device = "default"
+    mixer = "Master"
+    mixer_idx = 0
+}
+
+tztime local {
+    format = " %d/%m/%Y/%H:%M"
+}
